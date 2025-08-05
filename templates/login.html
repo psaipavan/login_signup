@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+
+  <!-- Logo Loader -->
+  <div id="loader" class="loader-wrapper">
+    <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Loading..." class="loader-logo">
+  </div>
+
+  <div class="form-container">
+    <form method="POST">
+      <h2>Login</h2>
+      <input type="text" name="username" placeholder="Enter username" required>
+      <input type="password" name="password" placeholder="Enter password" required>
+      <button type="submit">Login</button>
+      <p>Don't have an account? <a href="/signup">Signup</a></p>
+    </form>
+  </div>
+
+  <script>
+    window.addEventListener("load", () => {
+      document.getElementById("loader").style.display = "none";
+      document.querySelector(".form-container").style.opacity = "1";
+    });
+  </script>
+
+</body>
+</html>
